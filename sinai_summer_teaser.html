@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sinai Cement – Summer Vacation 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a1628;
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── SKY ── */
+  .sky {
+    position: relative;
+    background: linear-gradient(180deg, #0a1628 0%, #1a3a6b 40%, #f4a030 75%, #ff6b35 90%, #ff8c5a 100%);
+    height: 340px;
+    overflow: hidden;
+  }
+
+  /* Sun */
+  .sun {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe566 30%, #ffb830 70%, #ff8c00 100%);
+    box-shadow: 0 0 60px 30px rgba(255,200,50,0.5), 0 0 120px 60px rgba(255,140,0,0.25);
+    animation: sunPulse 3s ease-in-out infinite;
+  }
+  @keyframes sunPulse {
+    0%,100% { box-shadow: 0 0 60px 30px rgba(255,200,50,0.5), 0 0 120px 60px rgba(255,140,0,0.25); }
+    50%      { box-shadow: 0 0 80px 40px rgba(255,200,50,0.7), 0 0 160px 80px rgba(255,140,0,0.35); }
+  }
+
+  /* Clouds */
+  .cloud {
+    position: absolute;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50px;
+    filter: blur(6px);
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+  }
+  .c1 { width:120px; height:40px; top:60px; left:-140px; animation: cloudDrift 18s linear infinite; }
+  .c1::before { width:70px; height:55px; top:-25px; left:15px; }
+  .c1::after  { width:50px; height:40px; top:-15px; left:55px; }
+  .c2 { width:90px;  height:30px; top:90px; left:-110px; animation: cloudDrift 24s 6s linear infinite; }
+  .c2::before { width:50px; height:40px; top:-20px; left:10px; }
+  .c3 { width:150px; height:45px; top:40px; left:-180px; animation: cloudDrift 20s 11s linear infinite; }
+  .c3::before { width:80px; height:60px; top:-28px; left:20px; }
+  .c3::after  { width:60px; height:45px; top:-18px; left:70px; }
+  @keyframes cloudDrift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(100vw + 200px)); }
+  }
+
+  /* Seagulls */
+  .birds { position: absolute; top: 80px; left: 0; width: 100%; }
+  .bird {
+    position: absolute;
+    width: 30px;
+    height: 10px;
+    border-top: 2px solid rgba(255,255,255,0.6);
+    border-radius: 50% 50% 0 0;
+    animation: birdFly 12s linear infinite;
+  }
+  .bird::after {
+    content: '';
+    position: absolute;
+    right: -15px;
+    top: -2px;
+    width: 15px;
+    height: 8px;
+    border-top: 2px solid rgba(255,255,255,0.6);
+    border-radius: 50% 50% 0 0;
+  }
+  .b1 { top:10px; left:-40px; animation-duration:14s; animation-delay:0s; }
+  .b2 { top:25px; left:-80px; animation-duration:18s; animation-delay:3s; }
+  .b3 { top:5px;  left:-60px; animation-duration:11s; animation-delay:7s; }
+  @keyframes birdFly {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(100vw + 100px)); }
+  }
+
+  /* ── POOL ── */
+  .pool-wrap {
+    position: relative;
+    background: linear-gradient(180deg, #00b4d8 0%, #0077b6 60%, #023e8a 100%);
+    padding-bottom: 60px;
+    overflow: hidden;
+  }
+
+  /* Pool edge tiles */
+  .pool-edge {
+    height: 28px;
+    background: repeating-linear-gradient(90deg, #e9c46a 0px, #e9c46a 48px, #f4a261 48px, #f4a261 96px);
+    border-bottom: 4px solid #c78c3b;
+    position: relative;
+    z-index: 2;
+  }
+  .pool-edge::after {
+    content: '';
+    display: block;
+    height: 8px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.25), transparent);
+    position: absolute;
+    bottom: -8px;
+    left: 0; right: 0;
+  }
+
+  /* Water shimmer */
+  .water-shimmer {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(255,255,255,0.06) 18px,
+      rgba(255,255,255,0.06) 20px
+    );
+    animation: shimmerMove 4s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes shimmerMove {
+    from { background-position: 0 0; }
+    to   { background-position: 40px 40px; }
+  }
+
+  /* Wave ripples */
+  .wave-row {
+    display: flex;
+    gap: 0;
+    overflow: hidden;
+    opacity: 0.35;
+  }
+  .wave-row svg { flex-shrink: 0; animation: wavePan 6s linear infinite; }
+  @keyframes wavePan {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-200px); }
+  }
+
+  /* ── DUCK ── */
+  .duck-scene {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-top: 20px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .duck-container {
+    position: relative;
+    animation: duckBob 2.4s ease-in-out infinite;
+    cursor: pointer;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.4));
+  }
+  @keyframes duckBob {
+    0%,100% { transform: translateY(0px) rotate(-1.5deg); }
+    50%      { transform: translateY(-14px) rotate(1.5deg); }
+  }
+  .duck-container:hover { animation-play-state: paused; filter: drop-shadow(0 20px 36px rgba(0,0,0,0.5)) brightness(1.05); }
+
+  /* Floaty ring shadow in water */
+  .floaty-shadow {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 20px;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: shadowPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes shadowPulse {
+    0%,100% { transform: translateX(-50%) scaleX(1) scaleY(1); opacity: 0.5; }
+    50%      { transform: translateX(-50%) scaleX(0.85) scaleY(0.7); opacity: 0.25; }
+  }
+
+  /* ── SPLASH on click ── */
+  .splash-container {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .splash-drop {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.75);
+    transform: scale(0);
+    pointer-events: none;
+    animation: splashAnim 0.7s ease-out forwards;
+  }
+  @keyframes splashAnim {
+    0%   { transform: scale(0); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+  }
+
+  /* ── HEADER CARD ── */
+  .header-card {
+    background: linear-gradient(135deg, #023e8a 0%, #0077b6 50%, #00b4d8 100%);
+    padding: 32px 24px 0;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+  }
+  .logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .logo-badge {
+    background: white;
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 18px;
+    color: #023e8a;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .vicat-tag {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── BODY CONTENT ── */
+  .email-body {
+    background: #ffffff;
+    padding: 40px 32px 32px;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+  }
+
+  .teaser-label {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff6b35, #f4a030);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    animation: labelPop 1s 0.5s both;
+  }
+  @keyframes labelPop {
+    from { transform: scale(0.6); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+
+  h1.headline {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(32px, 6vw, 52px);
+    background: linear-gradient(135deg, #023e8a, #0077b6, #00b4d8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    animation: headlineFade 1s 0.7s both;
+  }
+  @keyframes headlineFade {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .arabic-headline {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 800;
+    color: #0077b6;
+    direction: rtl;
+    margin-bottom: 22px;
+    animation: headlineFade 1s 0.9s both;
+  }
+
+  .divider {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b35, #f4a030);
+    border-radius: 2px;
+    margin: 0 auto 24px;
+    animation: dividerGrow 0.8s 1.1s both;
+  }
+  @keyframes dividerGrow {
+    from { width: 0; }
+    to   { width: 60px; }
+  }
+
+  .body-text {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.75;
+    max-width: 480px;
+    margin: 0 auto 28px;
+    animation: headlineFade 1s 1.2s both;
+  }
+  .body-text strong { color: #023e8a; }
+
+  /* countdown */
+  .countdown-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    animation: headlineFade 1s 1.4s both;
+  }
+  .cd-box {
+    background: linear-gradient(135deg, #023e8a, #0077b6);
+    color: white;
+    border-radius: 14px;
+    padding: 14px 18px 10px;
+    min-width: 72px;
+    box-shadow: 0 6px 20px rgba(0,119,182,0.35);
+  }
+  .cd-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 34px;
+    line-height: 1;
+    display: block;
+  }
+  .cd-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    font-weight: 700;
+  }
+
+  /* CTA */
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b35, #f4a030);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    padding: 16px 44px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 28px rgba(255,107,53,0.45);
+    letter-spacing: 1px;
+    animation: ctaBounce 2s 2s ease-in-out infinite, headlineFade 1s 1.6s both;
+    position: relative;
+    z-index: 1;
+  }
+  @keyframes ctaBounce {
+    0%,100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-5px) scale(1.03); }
+  }
+
+  /* bubbles */
+  .bubbles {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 180px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .bubble {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    animation: bubbleRise linear infinite;
+  }
+  @keyframes bubbleRise {
+    from { transform: translateY(0) scale(1); opacity: 0.6; }
+    to   { transform: translateY(-200px) scale(1.3); opacity: 0; }
+  }
+
+  /* footer */
+  .email-footer {
+    background: #023e8a;
+    color: rgba(255,255,255,0.55);
+    font-size: 11px;
+    text-align: center;
+    padding: 20px 24px;
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+  }
+  .email-footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+
+  /* horn flash overlay */
+  #hornFlash {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,220,50,0.18);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 999;
+    transition: opacity 0.08s;
+  }
+
+  /* tooltip */
+  .duck-tip {
+    position: absolute;
+    top: -46px;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: rgba(2,62,138,0.92);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+  }
+  .duck-container:hover .duck-tip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .duck-tip::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(2,62,138,0.92);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Horn flash overlay -->
+<div id="hornFlash"></div>
+
+<!-- ═══════ HEADER / SKY ═══════ -->
+<div class="header-card">
+  <div class="logo-area">
+    <div class="logo-badge">🏗️ SINAI CEMENT</div>
+    <div class="vicat-tag">Groupe VICAT</div>
+  </div>
+</div>
+
+<div class="sky">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="birds">
+    <div class="bird b1"></div>
+    <div class="bird b2"></div>
+    <div class="bird b3"></div>
+  </div>
+  <div class="sun"></div>
+</div>
+
+<!-- ═══════ POOL ═══════ -->
+<div class="pool-wrap">
+  <div class="pool-edge"></div>
+  <div class="water-shimmer"></div>
+
+  <!-- wave rows -->
+  <div class="wave-row" style="margin-top:10px;">
+    <svg width="200" height="24" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 12 Q25 4 50 12 Q75 20 100 12 Q125 4 150 12 Q175 20 200 12" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" fill="none"/>
+    </svg>
+    <svg width="200" height="24" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 12 Q25 4 50 12 Q75 20 100 12 Q125 4 150 12 Q175 20 200 12" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" fill="none"/>
+    </svg>
+    <svg width="200" height="24" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 12 Q25 4 50 12 Q75 20 100 12 Q125 4 150 12 Q175 20 200 12" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" fill="none"/>
+    </svg>
+    <svg width="200" height="24" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 12 Q25 4 50 12 Q75 20 100 12 Q125 4 150 12 Q175 20 200 12" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- DUCK -->
+  <div class="duck-scene">
+    <div class="duck-container" id="duckBtn" onclick="honkHorn(event)">
+      <div class="duck-tip">🔊 Honk!</div>
+
+      <!-- SVG Duck on floaty ring -->
+      <svg width="220" height="200" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Floaty ring -->
+        <ellipse cx="110" cy="168" rx="90" ry="26" fill="#ff6b9d" opacity="0.25"/>
+        <!-- Ring main -->
+        <ellipse cx="110" cy="160" rx="88" ry="22" fill="none" stroke="#ff6b9d" stroke-width="18"/>
+        <!-- Ring shine -->
+        <ellipse cx="85" cy="148" rx="30" ry="7" fill="rgba(255,255,255,0.35)" transform="rotate(-18 85 148)"/>
+        <!-- Ring stripe decoration -->
+        <ellipse cx="110" cy="160" rx="88" ry="22" fill="none" stroke="white" stroke-width="4" stroke-dasharray="30 20" opacity="0.5"/>
+
+        <!-- Duck body -->
+        <ellipse cx="110" cy="138" rx="52" ry="38" fill="#FFD93D"/>
+        <!-- Belly -->
+        <ellipse cx="118" cy="148" rx="30" ry="22" fill="#FFE875"/>
+
+        <!-- Wing -->
+        <path d="M68 145 Q55 128 72 118 Q90 112 95 130 Z" fill="#FFC107"/>
+        <path d="M150 148 Q166 130 148 120 Q130 114 128 132 Z" fill="#FFC107"/>
+
+        <!-- Neck -->
+        <ellipse cx="110" cy="96" rx="22" ry="30" fill="#FFD93D"/>
+
+        <!-- Head -->
+        <circle cx="110" cy="72" r="32" fill="#FFD93D"/>
+
+        <!-- Eye -->
+        <circle cx="122" cy="66" r="7" fill="white"/>
+        <circle cx="124" cy="66" r="4" fill="#1a1a2e"/>
+        <circle cx="126" cy="64" r="1.5" fill="white"/>
+
+        <!-- Beak -->
+        <path d="M134 74 L152 70 L148 80 L134 80 Z" fill="#FF8C00"/>
+        <line x1="134" y1="77" x2="152" y2="73" stroke="#e07000" stroke-width="1.5"/>
+
+        <!-- Sailor hat -->
+        <ellipse cx="105" cy="46" rx="28" ry="7" fill="white" stroke="#023e8a" stroke-width="2"/>
+        <rect x="88" y="24" width="34" height="24" rx="5" fill="white" stroke="#023e8a" stroke-width="2"/>
+        <rect x="88" y="24" width="34" height="9" rx="3" fill="#023e8a"/>
+        <!-- anchor on hat -->
+        <text x="97" y="34" font-size="9" fill="#FFD93D" font-family="serif">⚓</text>
+
+        <!-- Sunglasses -->
+        <rect x="98" y="68" width="14" height="10" rx="4" fill="rgba(0,50,120,0.75)" stroke="white" stroke-width="1.2"/>
+        <rect x="116" y="68" width="14" height="10" rx="4" fill="rgba(0,50,120,0.75)" stroke="white" stroke-width="1.2"/>
+        <line x1="112" y1="73" x2="116" y2="73" stroke="white" stroke-width="1.5"/>
+
+        <!-- Water splashes at ring base -->
+        <path d="M30 170 Q38 160 46 170" stroke="rgba(255,255,255,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M170 168 Q178 158 186 168" stroke="rgba(255,255,255,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M52 178 Q58 170 64 178" stroke="rgba(255,255,255,0.45)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M152 176 Q158 168 164 176" stroke="rgba(255,255,255,0.45)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+      </svg>
+
+      <div class="floaty-shadow"></div>
+    </div>
+  </div>
+
+  <!-- Bubbles -->
+  <div class="bubbles" id="bubbles"></div>
+</div>
+
+<!-- ═══════ BODY ═══════ -->
+<div class="email-body">
+  <div class="teaser-label">☀️ Coming Soon</div>
+
+  <h1 class="headline">Summer is Loading…</h1>
+  <div class="arabic-headline">الصيف قادم… استعدوا! 🌊</div>
+  <div class="divider"></div>
+
+  <p class="body-text">
+    Something <strong>refreshing</strong> is on the horizon for the Sinai Cement family.<br><br>
+    This summer, we're making waves 🌊 — stay tuned for an exclusive <strong>Summer Vacation Program 2026</strong> designed just for you and your loved ones.
+  </p>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-row">
+    <div class="cd-box">
+      <span class="cd-num" id="cdDays">00</span>
+      <span class="cd-label">Days</span>
+    </div>
+    <div class="cd-box">
+      <span class="cd-num" id="cdHours">00</span>
+      <span class="cd-label">Hours</span>
+    </div>
+    <div class="cd-box">
+      <span class="cd-num" id="cdMins">00</span>
+      <span class="cd-label">Mins</span>
+    </div>
+    <div class="cd-box">
+      <span class="cd-num" id="cdSecs">00</span>
+      <span class="cd-label">Secs</span>
+    </div>
+  </div>
+
+  <a href="#" class="cta-btn" onclick="honkHorn(event)">🦆 Stay Tuned!</a>
+</div>
+
+<!-- ═══════ FOOTER ═══════ -->
+<div class="email-footer">
+  <p><strong style="color:rgba(255,255,255,0.85)">Sinai Cement Co. – Groupe VICAT</strong></p>
+  <p>Human Resources Department &nbsp;|&nbsp; Summer Program 2026</p>
+  <p style="margin-top:8px; font-size:10px;">
+    © 2026 Sinai Cement. All rights reserved.<br>
+    <a href="#">Unsubscribe</a> &nbsp;·&nbsp; <a href="#">Privacy Policy</a>
+  </p>
+</div>
+
+<!-- ═══════ SPLASH CONTAINER ═══════ -->
+<div class="splash-container" id="splashContainer"></div>
+
+<script>
+// ── SHIP HORN via Web Audio API ──────────────────────────────────────────
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+
+function playShipHorn() {
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+
+    function makeHornLayer(freq, gain, delay, dur) {
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      const dist = audioCtx.createWaveShaper();
+
+      // distortion curve for rich horn timbre
+      const curve = new Float32Array(256);
+      for (let i = 0; i < 256; i++) {
+        const x = (i * 2) / 256 - 1;
+        curve[i] = (Math.PI + 300) * x / (Math.PI + 300 * Math.abs(x));
+      }
+      dist.curve = curve;
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now + delay);
+      osc.frequency.linearRampToValueAtTime(freq * 0.97, now + delay + dur);
+
+      gainNode.gain.setValueAtTime(0, now + delay);
+      gainNode.gain.linearRampToValueAtTime(gain, now + delay + 0.05);
+      gainNode.gain.setValueAtTime(gain, now + delay + dur - 0.15);
+      gainNode.gain.linearRampToValueAtTime(0, now + delay + dur);
+
+      osc.connect(dist);
+      dist.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      osc.start(now + delay);
+      osc.stop(now + delay + dur);
+    }
+
+    // First blast
+    makeHornLayer(85,  0.55, 0,    1.3);
+    makeHornLayer(170, 0.25, 0,    1.3);
+    makeHornLayer(255, 0.12, 0,    1.3);
+
+    // Brief pause then second blast
+    makeHornLayer(85,  0.55, 1.7,  0.9);
+    makeHornLayer(170, 0.25, 1.7,  0.9);
+
+    // Screen flash
+    const flash = document.getElementById('hornFlash');
+    flash.style.opacity = '1';
+    setTimeout(() => { flash.style.opacity = '0'; }, 120);
+    setTimeout(() => { flash.style.opacity = '0.6'; }, 1800);
+    setTimeout(() => { flash.style.opacity = '0'; }, 1950);
+
+  } catch(e) { console.warn('Audio error', e); }
+}
+
+// ── SPLASH ───────────────────────────────────────────────────────────────
+function createSplash(x, y) {
+  const container = document.getElementById('splashContainer');
+  const drops = 10;
+  for (let i = 0; i < drops; i++) {
+    const drop = document.createElement('div');
+    drop.classList.add('splash-drop');
+    const size = 8 + Math.random() * 18;
+    const angle = (Math.PI * 2 / drops) * i;
+    const dist  = 30 + Math.random() * 50;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist;
+    drop.style.cssText = `
+      left:${x + dx - size/2}px; top:${y + dy - size/2}px;
+      width:${size}px; height:${size}px;
+      animation-duration:${0.4 + Math.random() * 0.4}s;
+    `;
+    container.appendChild(drop);
+    setTimeout(() => drop.remove(), 900);
+  }
+}
+
+function honkHorn(e) {
+  e.preventDefault && e.preventDefault();
+  const rect = (e.currentTarget || e.target).getBoundingClientRect();
+  const x = e.clientX || rect.left + rect.width / 2;
+  const y = e.clientY || rect.top  + rect.height / 2;
+  createSplash(x, y);
+  playShipHorn();
+}
+
+// ── AUTO-PLAY on load ─────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    // create a silent AudioCtx interaction on first click anywhere
+    document.body.addEventListener('click', () => {}, { once: true });
+    // auto honk after 1.5s (requires user gesture in modern browsers)
+    // We trigger on first interaction instead
+    document.body.addEventListener('click', function firstClick() {
+      document.body.removeEventListener('click', firstClick);
+    }, { once: true });
+
+    // Try immediate auto-play
+    playShipHorn();
+  }, 1500);
+});
+
+// ── BUBBLES ───────────────────────────────────────────────────────────────
+function spawnBubble() {
+  const b = document.createElement('div');
+  b.classList.add('bubble');
+  const size = 6 + Math.random() * 18;
+  b.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random() * 100}%;
+    animation-duration:${3 + Math.random() * 4}s;
+    animation-delay:${Math.random() * 2}s;
+  `;
+  document.getElementById('bubbles').appendChild(b);
+  setTimeout(() => b.remove(), 7000);
+}
+setInterval(spawnBubble, 600);
+
+// ── COUNTDOWN (target: July 1 2026) ───────────────────────────────────────
+const target = new Date('2026-07-01T00:00:00');
+function updateCountdown() {
+  const diff = target - new Date();
+  if (diff <= 0) {
+    ['cdDays','cdHours','cdMins','cdSecs'].forEach(id => document.getElementById(id).textContent = '00');
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000)  / 60000);
+  const s = Math.floor((diff % 60000)    / 1000);
+  document.getElementById('cdDays').textContent  = String(d).padStart(2,'0');
+  document.getElementById('cdHours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cdMins').textContent  = String(m).padStart(2,'0');
+  document.getElementById('cdSecs').textContent  = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
